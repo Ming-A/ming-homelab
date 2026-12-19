@@ -22,7 +22,7 @@ spec:
         containers:
           main:
             image:
-              tag: v3.4.3
+              tag: v4.0.0
             env:
               TZ: Asia/Kuala_Lumpur
               DB_HOSTNAME: immich-postgres
