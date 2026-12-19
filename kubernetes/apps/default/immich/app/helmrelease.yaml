@@ -11,12 +11,18 @@ spec:
   interval: 1h
   dependsOn:
     - name: immich-postgres
+  upgrade:
+    # Never auto-rollback on slow/failing pods: an old server must not run
+    # against an already migrated database (downgrades are unsupported)
+    disableWait: true
   values:
     # Top-level controllers = server component (shared env vars)
     controllers:
       main:
         containers:
           main:
+            image:
+              tag: v3.4.3
             env:
               TZ: Asia/Kuala_Lumpur
               DB_HOSTNAME: immich-postgres
@@ -63,6 +69,11 @@ spec:
                   cpu: 200m
                 limits:
                   cpu: 2500m
+              probes:
+                startup:
+                  spec:
+                    # 30m, so database migrations are not killed midway
+                    failureThreshold: 180
           pod:
             affinity:
               nodeAffinity:
@@ -96,5 +107,4 @@ spec:
       persistence:
         cache:
           enabled: true
-          size: 10Gi
-          storageClass: ceph-block
+          type: emptyDir
