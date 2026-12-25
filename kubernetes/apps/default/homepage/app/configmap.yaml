@@ -130,7 +130,7 @@ data:
             icon: frigate.png
             href: https://frigate.mingsoonang.com
             description: NVR — 7 cameras
-            siteMonitor: https://frigate.mingsoonang.com/api/version
+            siteMonitor: http://frigate.default.svc.cluster.local:5000/api/version
 
     - Network:
         - Pi-hole:

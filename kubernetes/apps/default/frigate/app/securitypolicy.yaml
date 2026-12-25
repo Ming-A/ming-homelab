@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: frigate
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: frigate
+  authorization:
+    defaultAction: Deny
+    rules:
+      - name: allow
+        action: Allow
+        principal:
+          clientCIDRs:
+            - ${FRIGATE_ALLOWED_1}
+            - ${FRIGATE_ALLOWED_2}
+            - ${FRIGATE_ALLOWED_3}
+            - ${FRIGATE_ALLOWED_4}
